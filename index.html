@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Feast Day Calendar — Catholic Saints &amp; Feasts for the Whole Year</title>
+<meta name="description" content="The full General Roman Calendar: every solemnity, feast, memorial and optional memorial, with moveable feasts, today's feast, and search by saint." />
+<meta property="og:title" content="Feast Day Calendar" />
+<meta property="og:description" content="The full Catholic calendar for the whole year — solemnities, feasts, memorials, moveable feasts from Easter, and today's saint at the top. Given freely." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://jesuslovestyler.github.io/Feast-Day-Calendar/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Feast Day Calendar" />
+<meta name="twitter:description" content="The full Catholic calendar for the whole year — solemnities, feasts, memorials, and today's feast." />
+<meta name="twitter:image" content="https://jesuslovestyler.github.io/Feast-Day-Calendar/og-image.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fdf8f0; --bg2:#f7ecda; --card:#ffffff; --ink:#2b2118; --muted:#6f5d4a; --line:#e6d5b8;
+  --burg:#7a1f2b; --burg-d:#5e1620; --gold:#b8860b; --gold-bg:#fdf0c8; --gold-ink:#5c4300;
+  --feast-bg:#fbe9ec; --feast-ink:#7a1f2b; --mem-bg:#efe9dd; --mem-ink:#5a4a36; --opt-bg:#f4f1ea; --opt-ink:#7a6e5d;
+  --today-bg:#7a1f2b; --today-ink:#fff7e6;
+  --shadow:0 2px 14px rgba(90,60,10,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#1a1410; --bg2:#241a12; --card:#26201a; --ink:#f2e8d8; --muted:#c9b8a3; --line:#4a3a2a;
+    --burg:#e8a0ab; --burg-d:#f0b8c0; --gold:#e8c05a; --gold-bg:#4a3a10; --gold-ink:#ffe9a8;
+    --feast-bg:#4a232b; --feast-ink:#ffb3bc; --mem-bg:#3a332a; --mem-ink:#d8cbb8; --opt-bg:#2e2a24; --opt-ink:#b8ab98;
+    --today-bg:#7a1f2b; --today-ink:#fff7e6;
+    --shadow:0 2px 14px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Serif 4",Georgia,serif;line-height:1.55;font-size:17px}
+a{color:var(--burg)}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+.topbar{max-width:860px;margin:0 auto;padding:14px 18px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.home-btn{display:inline-flex;align-items:center;gap:6px;font-family:Inter,system-ui,sans-serif;font-size:.9rem;font-weight:600;text-decoration:none;background:var(--card);border:1px solid var(--line);color:var(--ink);padding:9px 16px;border-radius:999px;min-height:40px}
+.home-btn:hover{border-color:var(--gold)}
+.site-note{font-family:Inter,system-ui,sans-serif;font-size:.8rem;color:var(--muted)}
+.wrap{max-width:860px;margin:0 auto;padding:10px 18px 60px}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:2.6rem;line-height:1.05;margin:14px 0 6px;font-weight:700;letter-spacing:-.01em}
+@media(max-width:560px){h1{font-size:2.1rem}}
+.lede{font-size:1.08rem;color:var(--muted);max-width:640px;margin:0 0 18px}
+.rule{height:3px;background:linear-gradient(90deg,var(--gold),transparent);border-radius:2px;margin:18px 0}
+.today-card{background:var(--today-bg);color:var(--today-ink);border-radius:16px;padding:22px 22px 18px;box-shadow:var(--shadow)}
+.today-label{font-family:Inter,system-ui,sans-serif;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;opacity:.85;font-weight:600}
+.today-date{font-family:"Cormorant Garamond",serif;font-size:1.9rem;font-weight:700;line-height:1.1;margin:4px 0 2px}
+.today-feast{font-size:1.15rem;line-height:1.4}
+.today-feast .rank{font-family:Inter,system-ui,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.18);padding:3px 8px;border-radius:999px;white-space:nowrap;vertical-align:middle}
+.today-sub{font-size:.92rem;opacity:.9;margin-top:8px}
+.controls{position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 10px;border-bottom:1px solid var(--line)}
+.controls-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.search-box{flex:1 1 240px;display:flex}
+.search-box input{flex:1;width:100%;font-family:Inter,system-ui,sans-serif;font-size:1rem;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:44px}
+.year-stepper{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px}
+.year-stepper button{font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:1.1rem;width:40px;height:40px;border:0;background:transparent;color:var(--burg);cursor:pointer;border-radius:8px}
+.year-stepper button:hover{background:var(--bg2)}
+.year-num{font-family:"Cormorant Garamond",serif;font-size:1.5rem;font-weight:700;min-width:64px;text-align:center}
+.today-jump{font-family:Inter,system-ui,sans-serif;font-size:.88rem;font-weight:600;background:var(--burg);color:#fff;border:0;border-radius:12px;padding:11px 16px;cursor:pointer;min-height:44px}
+.month-jump{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.month-jump a{font-family:Inter,system-ui,sans-serif;font-size:.8rem;font-weight:600;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);padding:7px 11px;border-radius:999px;min-height:36px;display:inline-flex;align-items:center}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px;font-family:Inter,system-ui,sans-serif;font-size:.78rem}
+.badge{display:inline-flex;align-items:center;font-family:Inter,system-ui,sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:999px;white-space:nowrap;line-height:1.3}
+.b-solemnity{background:var(--gold-bg);color:var(--gold-ink);border:1px solid var(--gold)}
+.b-feast{background:var(--feast-bg);color:var(--feast-ink);border:1px solid var(--feast-ink)}
+.b-memorial{background:var(--mem-bg);color:var(--mem-ink);border:1px solid var(--line)}
+.b-optional{background:var(--opt-bg);color:var(--opt-ink);border:1px dashed var(--line)}
+.b-special{background:var(--burg);color:#fff;border:1px solid var(--burg)}
+.month{margin-top:34px}
+.month h2{font-family:"Cormorant Garamond",serif;font-size:1.9rem;margin:0 0 4px;font-weight:700;display:flex;align-items:baseline;gap:10px}
+.month h2 .m-sub{font-family:Inter,system-ui,sans-serif;font-size:.78rem;color:var(--muted);font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+.day-list{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.day-row{display:flex;gap:12px;padding:11px 14px;border-top:1px solid var(--line);align-items:flex-start}
+.day-row:first-child{border-top:0}
+.day-row.is-today{outline:2px solid var(--gold);outline-offset:-2px;background:var(--gold-bg)}
+.day-row.is-solemnity{background:linear-gradient(90deg,var(--gold-bg),transparent 70%)}
+.day-num{flex:0 0 52px;text-align:center}
+.day-num .dow{font-family:Inter,system-ui,sans-serif;font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.day-num .dom{font-family:"Cormorant Garamond",serif;font-size:1.5rem;font-weight:700;line-height:1}
+.day-main{flex:1;min-width:0}
+.celebration{font-size:1.02rem;font-weight:600;line-height:1.35}
+.celebration.ferial{font-weight:400;color:var(--muted);font-style:italic}
+.day-note{font-size:.86rem;color:var(--muted);margin-top:2px}
+.day-badges{flex:0 0 auto;display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+@media(max-width:520px){.day-row{flex-wrap:wrap}.day-badges{flex-direction:row;flex-wrap:wrap}.day-num{flex-basis:44px}}
+.result-count{font-family:Inter,system-ui,sans-serif;font-size:.85rem;color:var(--muted);margin-top:10px}
+.empty{display:none;text-align:center;padding:36px 16px;color:var(--muted)}
+footer{max-width:860px;margin:0 auto;padding:0 18px 44px;color:var(--muted);font-size:.92rem}
+footer .rule{margin:0 0 16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a class="home-btn" href="https://jesuslovestyler.com/">⌂ Home</a>
+  <span class="site-note">jesuslovestyler.com</span>
+</div>
+
+<div class="wrap">
+  <h1>Feast Day Calendar</h1>
+  <p class="lede">The saints and feasts of the Church, day by day for the whole year — every solemnity, feast, memorial, and optional memorial of the General Roman Calendar, with the moveable feasts reckoned from Easter.</p>
+
+  <div class="today-card" id="todayCard" aria-live="polite">
+    <div class="today-label">Today</div>
+    <div class="today-date" id="todayDate">—</div>
+    <div class="today-feast" id="todayFeast">Loading today's feast…</div>
+    <div class="today-sub" id="todaySub"></div>
+  </div>
+
+  <div class="rule" aria-hidden="true"></div>
+
+  <div class="controls">
+    <div class="controls-row">
+      <div class="search-box">
+        <label class="sr" for="searchInput">Search by saint or feast</label>
+        <input id="searchInput" type="search" placeholder="Search a saint or feast — try “Carlo”, “Nicholas”, “Assumption”…" autocomplete="off" />
+      </div>
+      <div class="year-stepper" aria-label="Choose year">
+        <button id="prevYear" aria-label="Previous year">‹</button>
+        <div class="year-num" id="yearNum">2026</div>
+        <button id="nextYear" aria-label="Next year">›</button>
+      </div>
+      <button class="today-jump" id="goToday">Go to today</button>
+    </div>
+    <nav class="month-jump" id="monthJump" aria-label="Jump to month"></nav>
+    <div class="legend" aria-label="Rank key">
+      <span class="badge b-solemnity">Solemnity</span>
+      <span class="badge b-feast">Feast</span>
+      <span class="badge b-memorial">Memorial</span>
+      <span class="badge b-optional">Optional Memorial</span>
+      <span class="badge b-special">Holy Day / Special</span>
+    </div>
+    <div class="result-count" id="resultCount"></div>
+  </div>
+
+  <div id="calendar"></div>
+  <div class="empty" id="emptyState">
+    <p style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--ink)">No feast matches that search.</p>
+    <p>Try a shorter name — “Francis”, “Mary”, “John” — or clear the search to see the whole year.</p>
+  </div>
+
+  <p style="margin-top:28px;color:var(--muted);font-size:.94rem">Notes: In the United States the Ascension is transferred to the following Sunday in most dioceses, and Corpus Christi is observed on the Sunday after Trinity Sunday. Epiphany and other solemnities may also be transferred to Sunday where noted locally. Our Lady of Guadalupe (December 12) is a Feast in the Americas. When a fixed feast falls on a Sunday or in Holy Week, the Church's tables of precedence govern its transfer or omission that year — the date shown is its proper calendar date.</p>
+</div>
+
+<footer>
+  <div class="rule" aria-hidden="true"></div>
+  <p>This calendar is given freely, in the public domain — copy it, print it, and share it as you wish. No rights reserved. May the saints pray for you.</p>
+  <p>“Therefore, since we are surrounded by so great a cloud of witnesses, let us also lay aside every weight and the sin which so easily entangles us.” — Hebrews 12:1 (WEB)</p>
+  <p><a href="https://jesuslovestyler.com/">⌂ Back to jesuslovestyler.com</a></p>
+</footer>
+
+<script data-goatcounter="https://jesuslovestyler.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+(function(){
+"use strict";
+// ---------- Fixed General Roman Calendar ----------
+// key "MM-DD" -> [{n:name, r:rank, note?}] rank: S=Solemnity F=Feast M=Memorial O=Optional Memorial
+var FIXED = {
+"01-01":[{n:"Mary, the Holy Mother of God",r:"S"}],
+"01-02":[{n:"Saints Basil the Great and Gregory Nazianzen, Bishops and Doctors of the Church",r:"M"}],
+"01-03":[{n:"The Most Holy Name of Jesus",r:"O"}],
+"01-06":[{n:"The Epiphany of the Lord",r:"S",note:"In the U.S. often transferred to the Sunday between January 2 and 8."}],
+"01-07":[{n:"Saint Raymond of Penyafort, Priest",r:"O"}],
+"01-13":[{n:"Saint Hilary, Bishop and Doctor of the Church",r:"O"}],
+"01-17":[{n:"Saint Anthony, Abbot",r:"M"}],
+"01-20":[{n:"Saint Fabian, Pope and Martyr",r:"O"},{n:"Saint Sebastian, Martyr",r:"O"}],
+"01-21":[{n:"Saint Agnes, Virgin and Martyr",r:"M"}],
+"01-22":[{n:"Saint Vincent, Deacon and Martyr",r:"O"}],
+"01-24":[{n:"Saint Francis de Sales, Bishop and Doctor of the Church",r:"M"}],
+"01-25":[{n:"The Conversion of Saint Paul the Apostle",r:"F"}],
+"01-26":[{n:"Saints Timothy and Titus, Bishops",r:"M"}],
+"01-27":[{n:"Saint Angela Merici, Virgin",r:"O"}],
+"01-28":[{n:"Saint Thomas Aquinas, Priest and Doctor of the Church",r:"M"}],
+"01-31":[{n:"Saint John Bosco, Priest",r:"M"}],
+"02-02":[{n:"The Presentation of the Lord",r:"F"}],
+"02-03":[{n:"Saint Blaise, Bishop and Martyr",r:"O"},{n:"Saint Ansgar, Bishop",r:"O"}],
+"02-05":[{n:"Saint Agatha, Virgin and Martyr",r:"M"}],
+"02-06":[{n:"Saint Paul Miki and Companions, Martyrs",r:"M"}],
+"02-08":[{n:"Saint Jerome Emiliani",r:"O"},{n:"Saint Josephine Bakhita, Virgin",r:"O"}],
+"02-10":[{n:"Saint Scholastica, Virgin",r:"M"}],
+"02-11":[{n:"Our Lady of Lourdes",r:"O"}],
+"02-14":[{n:"Saints Cyril, Monk, and Methodius, Bishop",r:"M"}],
+"02-17":[{n:"The Seven Holy Founders of the Servite Order",r:"O"}],
+"02-21":[{n:"Saint Peter Damian, Bishop and Doctor of the Church",r:"O"}],
+"02-22":[{n:"The Chair of Saint Peter the Apostle",r:"F"}],
+"02-23":[{n:"Saint Polycarp, Bishop and Martyr",r:"M"}],
+"02-27":[{n:"Saint Gregory of Narek, Abbot and Doctor of the Church",r:"O"}],
+"03-04":[{n:"Saint Casimir",r:"O"}],
+"03-07":[{n:"Saints Perpetua and Felicity, Martyrs",r:"M"}],
+"03-08":[{n:"Saint John of God, Religious",r:"O"}],
+"03-09":[{n:"Saint Frances of Rome, Religious",r:"O"}],
+"03-17":[{n:"Saint Patrick, Bishop",r:"O"}],
+"03-18":[{n:"Saint Cyril of Jerusalem, Bishop and Doctor of the Church",r:"O"}],
+"03-19":[{n:"Saint Joseph, Spouse of the Blessed Virgin Mary",r:"S"}],
+"03-23":[{n:"Saint Turibius of Mogrovejo, Bishop",r:"O"}],
+"03-25":[{n:"The Annunciation of the Lord",r:"S"}],
+"04-02":[{n:"Saint Francis of Paola, Hermit",r:"O"}],
+"04-04":[{n:"Saint Isidore, Bishop and Doctor of the Church",r:"O"}],
+"04-05":[{n:"Saint Vincent Ferrer, Priest",r:"O"}],
+"04-07":[{n:"Saint John Baptist de la Salle, Priest",r:"M"}],
+"04-11":[{n:"Saint Stanislaus, Bishop and Martyr",r:"M"}],
+"04-13":[{n:"Saint Martin I, Pope and Martyr",r:"O"}],
+"04-16":[{n:"Saint Bernadette Soubirous, Virgin",r:"O"}],
+"04-21":[{n:"Saint Anselm, Bishop and Doctor of the Church",r:"O"}],
+"04-23":[{n:"Saint George, Martyr",r:"O"},{n:"Saint Adalbert, Bishop and Martyr",r:"O"}],
+"04-24":[{n:"Saint Fidelis of Sigmaringen, Priest and Martyr",r:"O"}],
+"04-25":[{n:"Saint Mark, Evangelist",r:"F"}],
+"04-28":[{n:"Saint Peter Chanel, Priest and Martyr",r:"O"},{n:"Saint Louis Grignion de Montfort, Priest",r:"O"}],
+"04-29":[{n:"Saint Catherine of Siena, Virgin and Doctor of the Church",r:"M"}],
+"04-30":[{n:"Saint Pius V, Pope",r:"O"}],
+"05-01":[{n:"Saint Joseph the Worker",r:"O"}],
+"05-02":[{n:"Saint Athanasius, Bishop and Doctor of the Church",r:"M"}],
+"05-03":[{n:"Saints Philip and James, Apostles",r:"F"}],
+"05-10":[{n:"Saint John of Ávila, Priest and Doctor of the Church",r:"O"}],
+"05-12":[{n:"Saints Nereus and Achilleus, Martyrs",r:"O"},{n:"Saint Pancras, Martyr",r:"O"}],
+"05-13":[{n:"Our Lady of Fatima",r:"O"}],
+"05-14":[{n:"Saint Matthias, Apostle",r:"F"}],
+"05-18":[{n:"Saint John I, Pope and Martyr",r:"O"}],
+"05-20":[{n:"Saint Bernardine of Siena, Priest",r:"O"}],
+"05-21":[{n:"Saint Christopher Magallanes, Priest, and Companions, Martyrs",r:"O"}],
+"05-22":[{n:"Saint Rita of Cascia, Religious",r:"O"}],
+"05-25":[{n:"Saint Bede the Venerable, Priest and Doctor of the Church",r:"O"},{n:"Saint Gregory VII, Pope",r:"O"},{n:"Saint Mary Magdalene de’ Pazzi, Virgin",r:"O"}],
+"05-26":[{n:"Saint Philip Neri, Priest",r:"M"}],
+"05-27":[{n:"Saint Augustine of Canterbury, Bishop",r:"O"}],
+"05-29":[{n:"Saint Paul VI, Pope",r:"O"}],
+"05-31":[{n:"The Visitation of the Blessed Virgin Mary",r:"F"}],
+"06-01":[{n:"Saint Justin, Martyr",r:"M"}],
+"06-02":[{n:"Saints Marcellinus and Peter, Martyrs",r:"O"}],
+"06-03":[{n:"Saint Charles Lwanga and Companions, Martyrs",r:"M"}],
+"06-05":[{n:"Saint Boniface, Bishop and Martyr",r:"M"}],
+"06-06":[{n:"Saint Norbert, Bishop",r:"O"}],
+"06-09":[{n:"Saint Ephrem, Deacon and Doctor of the Church",r:"O"}],
+"06-11":[{n:"Saint Barnabas, Apostle",r:"M"}],
+"06-13":[{n:"Saint Anthony of Padua, Priest and Doctor of the Church",r:"M"}],
+"06-19":[{n:"Saint Romuald, Abbot",r:"O"}],
+"06-21":[{n:"Saint Aloysius Gonzaga, Religious",r:"M"}],
+"06-22":[{n:"Saint Paulinus of Nola, Bishop",r:"O"},{n:"Saints John Fisher, Bishop, and Thomas More, Martyrs",r:"O"}],
+"06-24":[{n:"The Nativity of Saint John the Baptist",r:"S"}],
+"06-27":[{n:"Saint Cyril of Alexandria, Bishop and Doctor of the Church",r:"O"}],
+"06-28":[{n:"Saint Irenaeus, Bishop and Martyr",r:"M"}],
+"06-29":[{n:"Saints Peter and Paul, Apostles",r:"S"}],
+"06-30":[{n:"The First Martyrs of the Holy Roman Church",r:"O"}],
+"07-03":[{n:"Saint Thomas, Apostle",r:"F"}],
+"07-04":[{n:"Saint Elizabeth of Portugal",r:"O"},{n:"Saint Pier Giorgio Frassati",r:"O",note:"Canonized September 7, 2025, with Saint Carlo Acutis."}],
+"07-05":[{n:"Saint Anthony Zaccaria, Priest",r:"O"}],
+"07-06":[{n:"Saint Maria Goretti, Virgin and Martyr",r:"O"}],
+"07-09":[{n:"Saint Augustine Zhao Rong, Priest, and Companions, Martyrs",r:"O"}],
+"07-11":[{n:"Saint Benedict, Abbot",r:"M"}],
+"07-13":[{n:"Saint Henry",r:"O"}],
+"07-14":[{n:"Saint Camillus de Lellis, Priest",r:"O"}],
+"07-15":[{n:"Saint Bonaventure, Bishop and Doctor of the Church",r:"M"}],
+"07-16":[{n:"Our Lady of Mount Carmel",r:"O"}],
+"07-18":[{n:"Saint Frederick",r:"O"}],
+"07-20":[{n:"Saint Apollinaris, Bishop and Martyr",r:"O"}],
+"07-21":[{n:"Saint Lawrence of Brindisi, Priest and Doctor of the Church",r:"O"}],
+"07-22":[{n:"Saint Mary Magdalene",r:"F"}],
+"07-23":[{n:"Saint Bridget, Religious",r:"O"}],
+"07-24":[{n:"Saint Sharbel Makhlūf, Priest",r:"O"}],
+"07-25":[{n:"Saint James, Apostle",r:"F"}],
+"07-26":[{n:"Saints Joachim and Anne, Parents of the Blessed Virgin Mary",r:"M"}],
+"07-29":[{n:"Saints Martha, Mary and Lazarus",r:"M"}],
+"07-30":[{n:"Saint Peter Chrysologus, Bishop and Doctor of the Church",r:"O"}],
+"07-31":[{n:"Saint Ignatius of Loyola, Priest",r:"M"}],
+"08-01":[{n:"Saint Alphonsus Liguori, Bishop and Doctor of the Church",r:"M"}],
+"08-02":[{n:"Saint Eusebius of Vercelli, Bishop",r:"O"},{n:"Saint Peter Julian Eymard, Priest",r:"O"}],
+"08-04":[{n:"Saint John Vianney, Priest",r:"M"}],
+"08-05":[{n:"The Dedication of the Basilica of Saint Mary Major",r:"O"}],
+"08-06":[{n:"The Transfiguration of the Lord",r:"F"}],
+"08-07":[{n:"Saint Sixtus II, Pope, and Companions, Martyrs",r:"O"},{n:"Saint Cajetan, Priest",r:"O"}],
+"08-08":[{n:"Saint Dominic, Priest",r:"M"}],
+"08-09":[{n:"Saint Teresa Benedicta of the Cross, Virgin and Martyr",r:"O"}],
+"08-10":[{n:"Saint Lawrence, Deacon and Martyr",r:"F"}],
+"08-11":[{n:"Saint Clare, Virgin",r:"M"}],
+"08-12":[{n:"Saint Jane Frances de Chantal, Religious",r:"O"}],
+"08-13":[{n:"Saints Pontian, Pope, and Hippolytus, Priest, Martyrs",r:"O"}],
+"08-14":[{n:"Saint Maximilian Kolbe, Priest and Martyr",r:"M"}],
+"08-15":[{n:"The Assumption of the Blessed Virgin Mary",r:"S"}],
+"08-16":[{n:"Saint Stephen of Hungary",r:"O"}],
+"08-19":[{n:"Saint John Eudes, Priest",r:"O"}],
+"08-20":[{n:"Saint Bernard, Abbot and Doctor of the Church",r:"M"}],
+"08-21":[{n:"Saint Pius X, Pope",r:"M"}],
+"08-22":[{n:"The Queenship of the Blessed Virgin Mary",r:"M"}],
+"08-23":[{n:"Saint Rose of Lima, Virgin",r:"O"}],
+"08-24":[{n:"Saint Bartholomew, Apostle",r:"F"}],
+"08-25":[{n:"Saint Louis",r:"O"},{n:"Saint Joseph Calasanz, Priest",r:"O"}],
+"08-27":[{n:"Saint Monica",r:"M"}],
+"08-28":[{n:"Saint Augustine, Bishop and Doctor of the Church",r:"M"}],
+"08-29":[{n:"The Passion of Saint John the Baptist",r:"M"}],
+"09-03":[{n:"Saint Gregory the Great, Pope and Doctor of the Church",r:"M"}],
+"09-08":[{n:"The Nativity of the Blessed Virgin Mary",r:"F"}],
+"09-09":[{n:"Saint Peter Claver, Priest",r:"O"}],
+"09-12":[{n:"The Most Holy Name of Mary",r:"O"}],
+"09-13":[{n:"Saint John Chrysostom, Bishop and Doctor of the Church",r:"M"}],
+"09-14":[{n:"The Exaltation of the Holy Cross",r:"F"}],
+"09-15":[{n:"Our Lady of Sorrows",r:"M"}],
+"09-16":[{n:"Saints Cornelius, Pope, and Cyprian, Bishop, Martyrs",r:"M"}],
+"09-17":[{n:"Saint Robert Bellarmine, Bishop and Doctor of the Church",r:"O"},{n:"Saint Hildegard of Bingen, Virgin and Doctor of the Church",r:"O"}],
+"09-19":[{n:"Saint Januarius, Bishop and Martyr",r:"O"}],
+"09-20":[{n:"Saints Andrew Kim Tae-gŏn, Priest, and Paul Chŏng Ha-sang, and Companions, Martyrs",r:"M"}],
+"09-21":[{n:"Saint Matthew, Apostle and Evangelist",r:"F"}],
+"09-23":[{n:"Saint Pius of Pietrelcina, Priest",r:"M"}],
+"09-26":[{n:"Saints Cosmas and Damian, Martyrs",r:"O"}],
+"09-27":[{n:"Saint Vincent de Paul, Priest",r:"M"}],
+"09-28":[{n:"Saint Wenceslaus, Martyr",r:"O"},{n:"Saint Lawrence Ruiz and Companions, Martyrs",r:"O"}],
+"09-29":[{n:"Saints Michael, Gabriel and Raphael, Archangels",r:"F"}],
+"09-30":[{n:"Saint Jerome, Priest and Doctor of the Church",r:"M"}],
+"10-01":[{n:"Saint Thérèse of the Child Jesus, Virgin and Doctor of the Church",r:"M"}],
+"10-02":[{n:"The Holy Guardian Angels",r:"M"}],
+"10-04":[{n:"Saint Francis of Assisi",r:"M"}],
+"10-05":[{n:"Saint Faustina Kowalska, Virgin",r:"O"}],
+"10-06":[{n:"Saint Bruno, Priest",r:"O"}],
+"10-07":[{n:"Our Lady of the Rosary",r:"M"}],
+"10-09":[{n:"Saint Denis, Bishop, and Companions, Martyrs",r:"O"},{n:"Saint John Leonardi, Priest",r:"O"}],
+"10-11":[{n:"Saint John XXIII, Pope",r:"O"}],
+"10-12":[{n:"Saint Carlo Acutis",r:"O",note:"Canonized September 7, 2025. Patron of the internet and the Eucharist."}],
+"10-14":[{n:"Saint Callistus I, Pope and Martyr",r:"O"}],
+"10-15":[{n:"Saint Teresa of Jesus, Virgin and Doctor of the Church",r:"M"}],
+"10-16":[{n:"Saint Hedwig, Religious",r:"O"},{n:"Saint Margaret Mary Alacoque, Virgin",r:"O"}],
+"10-17":[{n:"Saint Ignatius of Antioch, Bishop and Martyr",r:"M"}],
+"10-18":[{n:"Saint Luke, Evangelist",r:"F"}],
+"10-19":[{n:"Saints John de Brébeuf and Isaac Jogues, Priests, and Companions, Martyrs",r:"O"}],
+"10-22":[{n:"Saint John Paul II, Pope",r:"O"}],
+"10-23":[{n:"Saint John of Capistrano, Priest",r:"O"}],
+"10-24":[{n:"Saint Anthony Mary Claret, Bishop",r:"O"}],
+"11-01":[{n:"All Saints",r:"S"}],
+"11-02":[{n:"The Commemoration of All the Faithful Departed (All Souls)",r:"S",note:"Observed with solemnity rank; Masses for the dead are offered throughout the day."}],
+"11-03":[{n:"Saint Martin de Porres, Religious",r:"O"}],
+"11-04":[{n:"Saint Charles Borromeo, Bishop",r:"M"}],
+"11-09":[{n:"The Dedication of the Lateran Basilica",r:"F"}],
+"11-10":[{n:"Saint Leo the Great, Pope and Doctor of the Church",r:"M"}],
+"11-11":[{n:"Saint Martin of Tours, Bishop",r:"M"}],
+"11-12":[{n:"Saint Josaphat, Bishop and Martyr",r:"M"}],
+"11-15":[{n:"Saint Albert the Great, Bishop and Doctor of the Church",r:"O"}],
+"11-16":[{n:"Saint Margaret of Scotland",r:"O"},{n:"Saint Gertrude, Virgin",r:"O"}],
+"11-17":[{n:"Saint Elizabeth of Hungary, Religious",r:"M"}],
+"11-18":[{n:"The Dedication of the Basilicas of Saints Peter and Paul, Apostles",r:"O"}],
+"11-21":[{n:"The Presentation of the Blessed Virgin Mary",r:"M"}],
+"11-22":[{n:"Saint Cecilia, Virgin and Martyr",r:"M"}],
+"11-23":[{n:"Saint Clement I, Pope and Martyr",r:"O"},{n:"Saint Columban, Abbot",r:"O"}],
+"11-24":[{n:"Saint Andrew Dũng-Lạc, Priest, and Companions, Martyrs",r:"M"}],
+"11-25":[{n:"Saint Catherine of Alexandria, Virgin and Martyr",r:"O"}],
+"11-30":[{n:"Saint Andrew, Apostle",r:"F"}],
+"12-03":[{n:"Saint Francis Xavier, Priest",r:"M"}],
+"12-04":[{n:"Saint John Damascene, Priest and Doctor of the Church",r:"O"}],
+"12-06":[{n:"Saint Nicholas, Bishop",r:"O"}],
+"12-07":[{n:"Saint Ambrose, Bishop and Doctor of the Church",r:"M"}],
+"12-08":[{n:"The Immaculate Conception of the Blessed Virgin Mary",r:"S"}],
+"12-09":[{n:"Saint Juan Diego Cuauhtlatoatzin",r:"O"}],
+"12-10":[{n:"Our Lady of Loreto",r:"O"}],
+"12-11":[{n:"Saint Damasus I, Pope",r:"O"}],
+"12-12":[{n:"Our Lady of Guadalupe",r:"O",note:"A Feast in the Americas."}],
+"12-13":[{n:"Saint Lucy, Virgin and Martyr",r:"M"}],
+"12-14":[{n:"Saint John of the Cross, Priest and Doctor of the Church",r:"M"}],
+"12-21":[{n:"Saint Peter Canisius, Priest and Doctor of the Church",r:"O"}],
+"12-23":[{n:"Saint John of Kanty, Priest",r:"O"}],
+"12-25":[{n:"The Nativity of the Lord (Christmas)",r:"S"}],
+"12-26":[{n:"Saint Stephen, the First Martyr",r:"F"}],
+"12-27":[{n:"Saint John, Apostle and Evangelist",r:"F"}],
+"12-28":[{n:"The Holy Innocents, Martyrs",r:"F"}],
+"12-29":[{n:"Saint Thomas Becket, Bishop and Martyr",r:"O"}],
+"12-31":[{n:"Saint Sylvester I, Pope",r:"O"}]
+};
+
+var RANK_LABEL={S:"Solemnity",F:"Feast",M:"Memorial",O:"Optional Memorial",X:"Special"};
+var RANK_CLASS={S:"b-solemnity",F:"b-feast",M:"b-memorial",O:"b-optional",X:"b-special"};
+var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+var DOWS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+var DOWS_S=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+
+function pad(n){return (n<10?"0":"")+n;}
+function keyOf(d){return pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+function addDays(d,n){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()+n);return x;}
+function easterSunday(year){
+  var a=year%19,b=Math.floor(year/100),c=year%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),month=Math.floor((h+l-7*m+114)/31),day=((h+l-7*m+114)%31)+1;
+  return new Date(year,month-1,day);
+}
+function adventSunday(year){
+  // First Sunday of Advent: Sunday nearest Nov 30, i.e. 4th Sunday before Christmas
+  var christmas=new Date(year,11,25);
+  var dow=christmas.getDay(); // 0 Sun
+  // Sunday before Christmas (or Christmas itself if Sunday -> then previous Sunday is 4th? handle)
+  var daysBack = dow===0 ? 7 : dow; // if Christmas is Sunday, Advent 4 is Dec 18? Actually 4th Sunday before Christmas when Christmas is Sunday is Dec 18? Let's compute via: find last Sunday before Dec 25 inclusive rule: Advent1 = Nov 27-Dec 3
+  // Simpler: start Nov 27 of year, find next Sunday
+  var d=new Date(year,10,27);
+  while(d.getDay()!==0) d=addDays(d,1);
+  return d;
+}
+function moveableForYear(year){
+  var map={}; // key -> [{n,r,note}]
+  function put(date,name,rank,note){
+    var k=keyOf(date);
+    if(!map[k]) map[k]=[];
+    map[k].push({n:name,r:rank,note:note||"",_move:true,_date:new Date(date)});
+  }
+  var E=easterSunday(year);
+  put(addDays(E,-46),"Ash Wednesday","X","Beginning of Lent. Day of fasting and abstinence.");
+  var lentNames=["First Sunday of Lent","Second Sunday of Lent","Third Sunday of Lent","Fourth Sunday of Lent (Laetare Sunday)","Fifth Sunday of Lent"];
+  for(var i=0;i<5;i++){ put(addDays(E,-42+i*7),lentNames[i],"X","Sunday of Lent."); }
+  put(addDays(E,-7),"Palm Sunday of the Passion of the Lord","X","Beginning of Holy Week.");
+  put(addDays(E,-3),"Holy Thursday (Maundy Thursday)","X","Evening Mass of the Lord's Supper.");
+  put(addDays(E,-2),"Good Friday of the Passion of the Lord","X","Day of fasting and abstinence.");
+  put(addDays(E,-1),"Holy Saturday","X","The Easter Vigil is celebrated after nightfall.");
+  put(E,"Easter Sunday of the Resurrection of the Lord","S","The solemnity of solemnities.");
+  put(addDays(E,7),"Second Sunday of Easter — Divine Mercy Sunday","S","Sunday of Divine Mercy.");
+  // Sundays of Easter
+  put(addDays(E,14),"Third Sunday of Easter","X");
+  put(addDays(E,21),"Fourth Sunday of Easter (Good Shepherd Sunday)","X");
+  put(addDays(E,28),"Fifth Sunday of Easter","X");
+  put(addDays(E,35),"Sixth Sunday of Easter","X");
+  put(addDays(E,39),"The Ascension of the Lord","S","In most U.S. dioceses transferred to the following Sunday (the Seventh Sunday of Easter).");
+  put(addDays(E,42),"Seventh Sunday of Easter","X","In dioceses where Ascension is transferred, it is observed today.");
+  put(addDays(E,49),"Pentecost Sunday","S","End of the Easter season.");
+  put(addDays(E,50),"Mary, Mother of the Church","M","Monday after Pentecost.");
+  put(addDays(E,56),"The Most Holy Trinity (Trinity Sunday)","S");
+  put(addDays(E,60),"The Most Holy Body and Blood of Christ (Corpus Christi)","S","In the U.S. transferred to the following Sunday.");
+  put(addDays(E,63),"Corpus Christi — U.S. Sunday observance","X","Where transferred, Corpus Christi is celebrated today instead of the Thursday before.");
+  put(addDays(E,68),"The Most Sacred Heart of Jesus","S","Friday after the second Sunday after Pentecost.");
+  put(addDays(E,69),"The Immaculate Heart of the Blessed Virgin Mary","M","Saturday after the Sacred Heart.");
+  // Advent
+  var adv=adventSunday(year);
+  var advNames=["First Sunday of Advent","Second Sunday of Advent","Third Sunday of Advent (Gaudete Sunday)","Fourth Sunday of Advent"];
+  for(var j=0;j<4;j++){ var ad=addDays(adv,j*7); if(ad.getFullYear()===year) put(ad,advNames[j],"X","Sunday of Advent."); }
+  // Christ the King: Sunday before Advent
+  put(addDays(adv,-7),"Our Lord Jesus Christ, King of the Universe (Christ the King)","S","Last Sunday of the liturgical year.");
+  // Baptism of the Lord: Sunday after Jan 6; if Epiphany falls Jan 7/8, then Monday after
+  var jan6=new Date(year,0,6);
+  var baptism;
+  // Find Sunday after Jan 6
+  var d=new Date(year,0,7);
+  while(d.getDay()!==0) d=addDays(d,1);
+  // d is first Sunday >= Jan 7. If Jan 6 is Saturday (d=Jan7) or Friday? Epiphany on Jan 7/8 in transferred observance -> Baptism Monday. Simplify: if d.getDate()===7 or 8 and jan6.getDay()... Use rule: if Epiphany (Jan 6) is ... Keep Sunday unless Jan 6 is Sat/Sun complexities: if d is Jan 7 (Epiphany transferred to Jan 7) baptism Monday Jan 8; if d Jan 8 baptism Monday Jan 9.
+  // We'll approximate: if d.getDate()<=8, also add Monday note? Instead just use Sunday, plus handle Jan 7/8 case:
+  if(d.getDate()===7){ baptism=addDays(d,1); put(baptism,"The Baptism of the Lord","F","Observed Monday this year because Epiphany falls on Sunday, January 7."); }
+  else if(d.getDate()===8){ baptism=addDays(d,1); put(baptism,"The Baptism of the Lord","F","Observed Monday this year because Epiphany is transferred."); }
+  else { baptism=d; put(baptism,"The Baptism of the Lord","F","End of the Christmas season."); }
+  // Holy Family: Sunday after Christmas, or Dec 30 if Christmas is Sunday
+  var xmas=new Date(year,11,25);
+  var hf;
+  if(xmas.getDay()===0){ hf=new Date(year,11,30); }
+  else { var hd=new Date(year,11,26); while(hd.getDay()!==0) hd=addDays(hd,1); hf=hd; }
+  put(hf,"The Holy Family of Jesus, Mary and Joseph","F");
+  // Epiphany Sunday observance note handled in fixed Jan 6 note.
+  return map;
+}
+
+function seasonNote(date, moveMap){
+  var k=keyOf(date);
+  // Rough season by date relative to Easter/Advent in that year - keep light
+  return "";
+}
+
+function celebrationsFor(date, moveMap){
+  var k=keyOf(date);
+  var list=[];
+  if(moveMap && moveMap[k]) list=list.concat(moveMap[k]);
+  if(FIXED[k]) list=list.concat(FIXED[k]);
+  // Sort: S first, then F, M, O, X last except Solemnity moveables keep top. Give X (Sundays) high when no S.
+  var order={S:0,F:1,M:2,O:3,X:4};
+  // If moveable contains S, keep moveable S first; Sundays (X) should show before fixed optional on same day
+  list.sort(function(a,b){
+    var oa = a._move && a.r==="X" ? 1.5 : order[a.r];
+    var ob = b._move && b.r==="X" ? 1.5 : order[b.r];
+    return oa-ob;
+  });
+  return list;
+}
+
+var displayYear = new Date().getFullYear();
+var today = new Date();
+var todayYear = today.getFullYear();
+
+function renderToday(){
+  var move = moveableForYear(todayYear);
+  var list = celebrationsFor(today, move);
+  var dateStr = DOWS[today.getDay()]+", "+MONTHS[today.getMonth()]+" "+today.getDate()+", "+todayYear;
+  document.getElementById("todayDate").textContent = dateStr;
+  var el=document.getElementById("todayFeast");
+  var sub=document.getElementById("todaySub");
+  if(list.length===0){
+    el.innerHTML = "No major feast today — a ferial day.";
+    sub.textContent = "A quiet day in the calendar. Every day is a good day to remember the saints in heaven praying for us.";
+  } else {
+    el.innerHTML = list.map(function(c){
+      return escapeHtml(c.n)+' <span class="rank">'+escapeHtml(RANK_LABEL[c.r]||c.r)+'</span>';
+    }).join("<br>");
+    var notes=list.map(function(c){return c.note;}).filter(Boolean);
+    sub.textContent = notes.join(" ");
+  }
+}
+function escapeHtml(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+
+function renderCalendar(){
+  document.getElementById("yearNum").textContent = displayYear;
+  var move = moveableForYear(displayYear);
+  var container=document.getElementById("calendar");
+  container.innerHTML="";
+  var jump=document.getElementById("monthJump");
+  jump.innerHTML = MONTHS.map(function(m,i){return '<a href="#month-'+(i+1)+'">'+m.slice(0,3)+'</a>';}).join("");
+  var isTodayYear = displayYear===todayYear;
+  var todayKey = keyOf(today);
+  for(var m=0;m<12;m++){
+    var daysInMonth=new Date(displayYear,m+1,0).getDate();
+    var section=document.createElement("section");
+    section.className="month"; section.id="month-"+(m+1);
+    var feastCount=0;
+    var rowsHtml="";
+    for(var day=1;day<=daysInMonth;day++){
+      var date=new Date(displayYear,m,day);
+      var list=celebrationsFor(date, move);
+      if(list.length) feastCount+=list.length;
+      var isToday = isTodayYear && date.getMonth()===today.getMonth() && date.getDate()===today.getDate();
+      var hasSolemnity=list.some(function(c){return c.r==="S";});
+      var rowClass="day-row"+(isToday?" is-today":"")+(hasSolemnity?" is-solemnity":"");
+      var searchText=list.map(function(c){return c.n;}).join(" ").toLowerCase();
+      var mainHtml="";
+      var badgesHtml="";
+      if(list.length===0){
+        mainHtml='<div class="celebration ferial">Ferial day — no fixed celebration</div>';
+      } else {
+        mainHtml=list.map(function(c){
+          var note=c.note?'<div class="day-note">'+escapeHtml(c.note)+'</div>':'';
+          return '<div class="celebration">'+escapeHtml(c.n)+'</div>'+note;
+        }).join("");
+        badgesHtml=list.map(function(c){
+          return '<span class="badge '+(RANK_CLASS[c.r]||"b-memorial")+'">'+escapeHtml(RANK_LABEL[c.r]||c.r)+'</span>';
+        }).join("");
+      }
+      rowsHtml+='<div class="'+rowClass+'" data-search="'+escapeHtml(searchText)+'" data-date="'+MONTHS[m]+' '+day+'">'
+        +'<div class="day-num"><div class="dow">'+DOWS_S[date.getDay()]+'</div><div class="dom">'+day+'</div></div>'
+        +'<div class="day-main">'+mainHtml+'</div>'
+        +'<div class="day-badges">'+badgesHtml+'</div></div>';
+    }
+    section.innerHTML='<h2>'+MONTHS[m]+' <span class="m-sub">'+displayYear+' · '+feastCount+' celebrations</span></h2><div class="day-list">'+rowsHtml+'</div>';
+    container.appendChild(section);
+  }
+  applySearch();
+}
+
+function applySearch(){
+  var q=(document.getElementById("searchInput").value||"").trim().toLowerCase();
+  var rows=document.querySelectorAll(".day-row");
+  var visible=0;
+  rows.forEach(function(r){
+    if(!q){ r.style.display=""; visible++; return; }
+    var hay=(r.getAttribute("data-search")+" "+r.getAttribute("data-date")).toLowerCase();
+    // Only match days that actually have a celebration matching, or date text
+    var hasCeleb = r.querySelector(".celebration:not(.ferial)")!==null;
+    var show = hasCeleb && hay.indexOf(q)!==-1;
+    r.style.display=show?"":"none";
+    if(show) visible++;
+  });
+  document.querySelectorAll(".month").forEach(function(sec){
+    if(!q){ sec.style.display=""; return; }
+    var any=false;
+    sec.querySelectorAll(".day-row").forEach(function(r){ if(r.style.display!=="none") any=true; });
+    sec.style.display=any?"":"none";
+  });
+  var rc=document.getElementById("resultCount");
+  var empty=document.getElementById("emptyState");
+  if(q){
+    rc.textContent = visible===1 ? "1 day matches “"+q+"” in "+displayYear+"." : visible+" days match “"+q+"” in "+displayYear+".";
+    empty.style.display = visible===0 ? "block":"none";
+  } else {
+    rc.textContent = "Showing the whole year — "+displayYear+". Use search to find a saint in a breath.";
+    empty.style.display="none";
+  }
+}
+
+document.getElementById("searchInput").addEventListener("input", applySearch);
+document.getElementById("prevYear").addEventListener("click", function(){ displayYear--; renderCalendar(); });
+document.getElementById("nextYear").addEventListener("click", function(){ displayYear++; renderCalendar(); });
+document.getElementById("goToday").addEventListener("click", function(){
+  displayYear=todayYear; renderCalendar();
+  var id="month-"+(today.getMonth()+1);
+  var sec=document.getElementById(id);
+  if(sec) sec.scrollIntoView({behavior:"smooth"});
+  var rows=sec?sec.querySelectorAll(".day-row"):[];
+  // highlight already via is-today
+});
+
+renderToday();
+renderCalendar();
+})();
+</script>
+</body>
+</html>
